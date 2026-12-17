@@ -1,10 +1,15 @@
 from fastapi import FastAPI
+from .database import init_db
 
 app = FastAPI(
     title="VAKEN-CONTRACT API",
     description="AI powered contract analysis using Gemini",
     version="0.1.0"  
 )
+
+@app.on_event("startup")
+async def startup_event():
+    init_db()  # Initialize the database and create indexes
 
 @app.get("/")
 async def read_root():
