@@ -1,0 +1,22 @@
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="VAKEN-CONTRACT API",
+    description="AI powered contract analysis using Gemini",
+    version="0.1.0"  
+)
+
+@app.get("/")
+async def read_root():
+    return {
+        "message": "VAKEN-CONTRACT API!",
+        "version": "0.1.0",
+        "endpoint": {
+            "POST/contracts/upload": "Upload a PDF or TXT contract for analysis",
+            "GET/contracts/": "Retrieve a list of all uploaded contracts",
+            "GET/contracts/{id}":" Retrieve details of a specific contract by ID",
+            "POST/analysis/analyze/{contract_id}":" Analyze a contract using Gemini AI",
+            "GET/analysis/{analysis_id}":" Retrieve the results of a specific analysis by ID",
+            "GET/analysis/contract/{contract_id}":" Retrieve all analyses for a specific contract by ID"
+        }
+    }
